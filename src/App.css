@@ -2106,10 +2106,12 @@
 .project-tabs__count { display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:rgba(8,1,20,.08); font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; }
 .project-tabs__tab.is-active .project-tabs__count { background:rgba(255,255,255,.22); color:#fff; }
 @media (max-width:720px) {
-  .project-tabs { display:flex; flex-wrap:wrap; justify-content:center; border-radius:20px; gap:6px; padding:6px; }
+  .project-tabs-wrap { display:block; max-width:100%; }
+  .project-tabs { display:flex; flex-wrap:nowrap; justify-content:flex-start; width:100%; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scrollbar-width:none; border-radius:999px; gap:6px; padding:6px; }
+  .project-tabs::-webkit-scrollbar { display:none; }
   .project-tabs__indicator { display:none; }
-  .project-tabs__tab { flex:1 1 auto; min-height:40px; padding:8px 12px; font-size:12px; }
-  .project-tabs__tab.is-active { background:linear-gradient(115deg,#326cf1 0%,#4b55eb 56%,#7650e8 100%); box-shadow:0 6px 18px rgba(52,82,225,.28); }
+  .project-tabs__tab { flex:0 0 auto; white-space:nowrap; scroll-snap-align:center; min-height:40px; padding:8px 14px; font-size:12px; }
+  .project-tabs__tab.is-active { background:linear-gradient(115deg,#326cf1 0%,#4b55eb 56%,#7650e8 100%); box-shadow:0 4px 12px rgba(52,82,225,.24); }
 }
 
 dialog.project-dialog { position:fixed; inset:0; display:none; margin:auto; padding:0; border:0; width:min(calc(100% - 32px), 1000px); max-width:none; color:inherit; }

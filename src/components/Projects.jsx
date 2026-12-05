@@ -46,10 +46,15 @@ export default function Projects() {
     setActiveSlide((current) => Math.min(projectImages.length - 1, Math.max(0, current + direction)))
   }
 
+  const scrollTabIntoView = (index) => {
+    tabRefs.current[index]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+  }
+
   const selectTab = (index) => {
     const nextIndex = (index + tabs.length) % tabs.length
     setActiveCategory(tabs[nextIndex])
     tabRefs.current[nextIndex]?.focus()
+    scrollTabIntoView(nextIndex)
   }
 
   useEffect(() => {
@@ -133,7 +138,10 @@ export default function Projects() {
                 aria-controls="projects-panel"
                 tabIndex={category === activeCategory ? 0 : -1}
                 ref={(element) => { tabRefs.current[index] = element }}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => {
+                  setActiveCategory(category)
+                  scrollTabIntoView(index)
+                }}
                 onKeyDown={(event) => {
                   if (event.key === 'ArrowRight') { event.preventDefault(); selectTab(index + 1) }
                   if (event.key === 'ArrowLeft') { event.preventDefault(); selectTab(index - 1) }
